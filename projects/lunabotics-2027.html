@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunabotics 2027 | Emma Cumiford</title>
+  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Software architecture section (you can move this into style.css) */
+    .arch-h { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .flow { list-style: none; padding: 0; margin: 1.5rem 0 0.75rem; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: step; }
+    .flow li { counter-increment: step; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; font-size: 0.95rem; }
+    .flow li::before { content: counter(step) ". "; opacity: 0.6; }
+    .flow li.loop { border-color: var(--accent, #4a90e2); background: rgba(74,144,226,0.12); }
+    .arch-note { font-size: 0.9rem; opacity: 0.75; margin-bottom: 1.5rem; }
+    .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.25rem 0 0.5rem; }
+    .arch-card { padding: 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.03); }
+    .arch-card strong { display: block; margin-bottom: 4px; }
+    .arch-card span { font-size: 0.92rem; opacity: 0.8; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (same on every page) ===== -->
+  <header class="nav page-nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">EMMA C.</a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html" class="active">Projects</a>
+        <a href="../internship.html">Internship</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.html" class="nav-box">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container project-page">
+    <a href="../projects.html" class="back-link">← All projects</a>
+
+    <h1>Lunabotics 2027</h1>
+    <p class="project-meta">Next Level Devils · NASA Lunabotics Challenge 2026–2027 · Vice President &amp; Lunabotics Lead</p>
+
+    <img src="../images/Lunabotics%20procces1.png" alt="Lunabotics 2027 system hierarchy diagram" class="project-hero">
+
+    <h2>Overview</h2>
+    <p>NASA's Lunabotics Challenge asks university teams to build a robot that can excavate, carry and deposit lunar regolith on its own. This season, our team is designing an autonomous excavator built around a rotating bucket drum that digs regolith, stores it, and reverses to dump it and build a berm.</p>
+    <p>Our main design priority is cutting unnecessary operations and failure points. Every dig, travel and dump cycle depends on many systems working together, so moving more regolith in fewer cycles makes the robot both more efficient and more reliable.</p>
+
+    <h2>What I did</h2>
+    <ul>
+      <li>Leading the Lunabotics team as Vice President of Next Level Devils, coordinating the mechanical, electrical, electronics and software subteams</li>
+      <li>Contributing to the Preliminary Design Review (PDR) and the Project Management Plan (PMP)</li>
+      <li>Building the robot's whole software infrastructure, which ties together communications, perception, mapping, path planning and motor control</li>
+    </ul>
+
+    <h2>The robot</h2>
+    <ul>
+      <li><strong>Chassis:</strong> 6061-T6 aluminum rectangular tubing, 0.54 m × 1.06 m, protecting the electronics from dust and debris</li>
+      <li><strong>Excavation:</strong> a rotating bucket drum positioned by a linear actuator, with a weight sensor that estimates how much regolith is collected</li>
+      <li><strong>Drive:</strong> 36 V brushless DC motors, with Hall effect sensors tracking motor rotation</li>
+      <li><strong>Computing:</strong> an ESP32 runs the motors and sensors, and a Jetson Nano handles mapping and heavier sensor processing</li>
+      <li><strong>Autonomy:</strong> lidar-based perception, localization, mapping and path planning, with a mission manager that sequences excavate, travel and deposit tasks</li>
+    </ul>
+
+    <figure>
+      <img src="../images/lunabotics%20proccess2.png" alt="Lunabotics 2027 function and subsystem breakdown" class="project-hero">
+      <!-- EDIT: adjust the caption if this diagram shows something different -->
+      <figcaption>How the robot's functions break down across subsystems.</figcaption>
+    </figure>
+
+    <h2>Software architecture</h2>
+    <p>I'm designing the software stack from the top down, starting with the layer that decides what the robot should do next.</p>
+
+    <h3 class="arch-h">Mission manager</h3>
+    <p>A state machine runs the mission phases, and a behavior tree inside each phase handles the details and recovery, like a jammed excavator or a blocked path.</p>
+
+    <ol class="flow">
+      <li>Startup</li>
+      <li>Localize</li>
+      <li class="loop">Go to dig zone</li>
+      <li class="loop">Excavate</li>
+      <li class="loop">Go to build zone</li>
+      <li class="loop">Deposit</li>
+      <li>End of run</li>
+    </ol>
+    <p class="arch-note">The highlighted steps repeat until time runs low. From any step, the robot can switch to recovery, a safe stop, or teleop.</p>
+
+    <div class="arch-grid">
+      <div class="arch-card"><strong>Timeouts</strong><span>Every state has one, so nothing hangs forever.</span></div>
+      <div class="arch-card"><strong>Failure paths</strong><span>Recovery, then a retry limit, then a safe stop.</span></div>
+      <div class="arch-card"><strong>Time aware</strong><span>Stops new digs near the end so it never finishes with a full bin.</span></div>
+      <div class="arch-card"><strong>E-stop first</strong><span>Software reacts to the hardware e-stop, never replaces it.</span></div>
+    </div>
+
+    <h3 class="arch-h">Perception, localization and mapping <span class="status">Researching now</span></h3>
+    <p>How the robot will see and track itself, using lidar, an ESP32 and the Jetson Nano.</p>
+
+    <div class="arch-grid three">
+      <div class="arch-card"><strong>Perception</strong><span>Turn lidar scans into obstacles like rocks and craters.</span></div>
+      <div class="arch-card"><strong>Localization</strong><span>Fuse wheel odometry and IMU data with lidar or marker fixes.</span></div>
+      <div class="arch-card"><strong>Mapping</strong><span>A costmap of the known arena plus hazards found while driving.</span></div>
+    </div>
+
+    <h2>Performance targets</h2>
+    <p>We set technical performance measures to track the design against all season:</p>
+    <ul>
+      <li>Cycle time under <strong>5 minutes</strong></li>
+      <li>Up to <strong>25 kg</strong> of regolith per cycle</li>
+      <li>Robot mass of <strong>60 kg</strong></li>
+      <li>Autonomy accuracy of <strong>90–95%</strong> without manual override</li>
+      <li>Faults flagged within <strong>2 to 5 seconds</strong>, and recovered within <strong>2 to 10 seconds</strong></li>
+      <!-- EDIT: the PMP says energy under 30 Wh in the text and 35 Wh in the table. Add the right one here. -->
+    </ul>
+
+    <h2>Project plan</h2>
+    <p>The season runs from our first meeting on August 26, 2026, through March 31, in seven phases: system development, preliminary design, critical design, manufacturing and assembly, critical testing, project validation, and sunset. The robot materials budget is about $3,700, and the full project, including travel to competition, is about $13,300.</p>
+    <p>One lesson from last year shaped the plan: we handled deadlines better, but weak communication between subteams caused uneven slowdowns. This year we're treating soft deadlines as hard ones and building in more advisor reviews.</p>
+
+    <h2>Documents</h2>
+    <ul>
+      <li><a href="../docs/PDR_Arizona_State_University.pdf" target="_blank" rel="noopener">Preliminary Design Review (PDF)</a></li>
+      <li><a href="../docs/PMP-Arizona State University" target="_blank" rel="noopener">Project Management Plan (PDF)</a></li>
+    </ul>
+
+    <h2>Progress</h2>
+    <!-- EDIT: update the % as you go (both numbers) -->
+    <div class="progress">
+      <div class="progress-label"><span>Overall</span><span>25%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="--progress: 25%"></div></div>
+    </div>
+
+    <h2>Build log</h2>
+    <!-- Add the newest update at the TOP: copy one <li> block -->
+    <ul class="timeline">
+      <li>
+        <p class="when">Dec 2026</p>
+        <h3>Software architecture</h3>
+        <p>Designed the mission manager as a hybrid state machine and behavior tree. Now researching lidar-based perception, localization and mapping.</p>
+      </li>
+      <li>
+        <p class="when">Dec 2026</p>
+        <h3>Accepted to compete</h3>
+        <p>Our team was accepted by NASA to compete in the 2026–2027 Lunabotics Challenge.</p>
+      </li>
+      <li>
+        <p class="when">Dec 2026</p>
+        <h3>Preliminary Design Review</h3>
+        <p>Defined the system hierarchy, assigned every function to a discipline, and set the first specifications for the chassis, wiring, drive motors and communications.</p>
+      </li>
+      <li>
+        <p class="when">Sep 2026</p>
+        <h3>Project Management Plan</h3>
+        <p>Finalized the Gantt chart, budget and technical performance targets for the season.</p>
+      </li>
+      <li>
+        <p class="when">Aug 2026</p>
+        <h3>Season kickoff</h3>
+        <p>First team meeting on August 26, starting system development, brainstorming and trade research.</p>
+      </li>
+    </ul>
+
+    <h2>Results</h2>
+    <p>Still in progress. Results will go here after design reviews and competition.</p>
+
+    <h2>Tools</h2>
+    <ul class="tags"><li>Systems engineering</li><li>Software architecture</li><li>Autonomy</li><li>Technical writing</li><li>Team leadership</li></ul>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:emma.cumiford@gmail.com">emma.cumiford@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="../index.html" class="logo">EMMA C.</a>
+    </div>
+  </footer>
+
+  <!-- stars + rocket scroll tracker + project filters -->
+  <script src="../script.js"></script>
+</body>
+</html>

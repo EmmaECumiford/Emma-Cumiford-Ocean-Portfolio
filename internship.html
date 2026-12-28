@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internship | Emma Cumiford</title>
+  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (same on every page) ===== -->
+  <header class="nav page-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">EMMA C.</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="internship.html" class="active">Internship</a>
+        <a href="about.html">About</a>
+        <a href="resume.html" class="nav-box">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="label">Experience</p>
+        <h1>Engineering Internship</h1>
+        <p>I joined RokPaper Packaging as an industrial manufacturing engineering intern in May 2026, and was hired on in August as a part-time industrial manufacturing technician. My main project was designing a system to dispense a non-Newtonian fluid for industrial manufacturing. Alongside it, I handled technician work, general maintenance, and safety and code compliance in the warehouse.</p>
+        <div class="info-row">
+          <div><span>Company</span><strong>RokPaper Packaging</strong></div>
+          <div><span>Role</span><strong>Industrial Manufacturing Technician (part time), previously Engineering Intern</strong></div>
+          <div><span>Dates</span><strong>Intern: May – Aug 2026<br>Technician: Aug 2026 – Present</strong></div>
+          <div><span>Location</span><strong>Mesa, AZ</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAIN PROJECT ===== -->
+    <section class="section" style="padding-top: 2rem;">
+      <div class="container">
+        <div class="feature">
+          <div class="feature-text">
+            <p class="label">Main Project</p>
+            <h2>Dispensing System</h2>
+            <p>RokPaper Packaging's proprietary manufacturing process called for a machine that dispenses precise amounts of a non-Newtonian fluid on an industrial assembly line. I designed, modeled, built and tested the first two prototypes, including their pneumatic, electrical and mechanical systems. That infrastructure was kept and further automated for final production.</p>
+            <ul class="tags"><li>Pneumatics</li><li>Circuits</li><li>MATLAB simulation</li><li>CFD</li><li>Mechanics of materials</li></ul>
+          </div>
+          <div class="feature-img">
+            <img src="images/dispense%20system1.jpg" alt="Dispensing system prototype mounted over the production line">
+          </div>
+        </div>
+      </div>
+
+      <div class="container project-page" style="padding-top: 0;">
+        <h2>The problem</h2>
+        <h3>Mission</h3>
+        <p>Replace a fully manual step on the assembly line with a machine that dispenses very specific amounts of a non-Newtonian fluid into several different areas of each product. Done by hand, the process produced <strong>8 products a day</strong>.</p>
+
+        <h3>Criteria</h3>
+        <ul>
+          <li><strong>Speed:</strong> 46 dispenses in 40 seconds</li>
+          <li><strong>Precision:</strong> very specific, repeatable amounts into multiple areas of each product, using a non-Newtonian fluid whose thickness changes with how it's pushed</li>
+          <li><strong>Motion:</strong> dispense evenly while moving in the X, Y and Z axes</li>
+          <li><strong>Tubing:</strong> handle high pressure while staying flexible</li>
+          <li><strong>Integration:</strong> connect to the line's existing tank system and run from its 24 V power board, using in-budget 5 V components</li>
+          <li><strong>Budget:</strong> extremely tight, so I built much of the system from recycled materials</li>
+          <li><strong>Timeline:</strong> 3 months, alongside my other warehouse duties</li>
+        </ul>
+
+        <h3>Results</h3>
+        <ul>
+          <li><strong>8 → 192 products a day</strong> with my prototypes, 24 times the manual rate, saving many labor hours</li>
+          <li><strong>0.03%</strong> error margin on the amount dispensed each time</li>
+          <li><strong>7 minutes</strong> for all 46 dispenses with my prototypes, cut to <strong>2 minutes</strong> by later iterations working toward the 40-second target</li>
+          <li><strong>576 products in a two-day turnover</strong> after handoff, from the next steps I recommended</li>
+          <li><strong>Still in production:</strong> my pneumatic, electrical and control systems, with the mechanical structure since automated and upgraded on the same design</li>
+        </ul>
+
+        <h2>What I did</h2>
+        <ul>
+          <li>Designed a dispensing system using a solenoid valve and relay timer to control how much fluid is released</li>
+          <li>Built a control circuit that runs the pneumatic system from the ground with a set timer</li>
+          <li>Built a manual XY axis and a mount for the solenoid and pneumatic valves, using recycled parts</li>
+          <li>Researched materials that could handle the fluid's constraints</li>
+          <li>Used CFD and physical flow testing to get the fluid dispensing evenly while the system moves</li>
+          <li>Ran mechanics of materials calculations to make sure the structure could support its own weight</li>
+          <li>Wrote a MATLAB simulation to choose the right compressor for the system</li>
+          <li>Developed the first two prototypes</li>
+        </ul>
+
+        <h2>Dispensing evenly on a moving axis</h2>
+        <p>A big part of the project was getting the fluid to come out evenly. The dispenser moves in the X, Y and Z axes, so it's constantly moving while it dispenses. On top of that, the path to the valve matters: in fluid dynamics, even a single right-angle bend 30 feet up the line can change how the fluid comes out.</p>
+        <ul>
+          <li>Used CFD simulation to understand how the line's layout affects flow at the valve</li>
+          <li>Tested how the fluid actually flows through the pipes I was using</li>
+        </ul>
+
+        <h2>The control circuit</h2>
+        <p>The whole system had to run off the dispenser's existing 24 V power supply, but the components within budget were 5 V parts. I designed a circuit that steps the 24 V down to 5 V and uses a switch to trigger the relay timer, which opens the solenoid valve for a set time.</p>
+        <ul>
+          <li>Did the electrical math to make sure nothing on the dispenser itself would get fried</li>
+          <li>Made the buttons for the relay timer</li>
+          <li>Soldered the full circuit</li>
+          <li>Built a chassis that mounts directly to the system</li>
+          <li>Machined a clear acrylic front panel, so the circuit can be seen at a glance and opened up for changes</li>
+        </ul>
+        <p>This circuit is still in use on the machine today. Its trigger has since been embedded into a more automated system.</p>
+
+        <h2>The handoff</h2>
+        <p>After my second prototype, the project was handed to an engineer with eight more years of experience. I laid out what I thought the next steps should be, and they were taken on and implemented. Building on that, the next iterations cut the dispensing cycle from 7 minutes to 2 and reached 576 products in a two-day turnover.</p>
+        <p>The pneumatic, electrical and control systems I built are all still running on the machine today. The mechanical structure has been further automated and upgraded, but it's still built on the same idea.</p>
+      </div>
+    </section>
+
+      <svg class="wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110 C200 10 400 210 720 110 S1240 10 1440 110" opacity="0.9"/>
+        <path d="M0 120 C220 30 420 200 720 100 S1220 30 1440 120" opacity="0.6"/>
+        <path d="M0 100 C180 0 440 220 720 120 S1260 0 1440 100" opacity="0.5"/>
+        <path d="M0 130 C240 60 400 180 720 90 S1200 60 1440 130" opacity="0.35"/>
+        <path d="M0 90 C160 0 460 220 720 130 S1280 0 1440 90" opacity="0.25"/>
+        <path d="M0 140 C260 90 380 160 720 80 S1180 90 1440 140" opacity="0.2"/>
+      </svg>
+    <!-- ===== SUPPORTING WORK ===== -->
+    <section class="section">
+      <div class="container">
+        <p class="label">Supporting Work</p>
+        <h2>Behind the system</h2>
+        <div class="work-grid">
+          <div class="work-card">
+            <img src="images/dispense%20sysetmcir.jpg" alt="Control circuit enclosure for the dispensing system" class="card-img" loading="lazy">
+            <div class="card-body">
+              <h3>Control Circuit</h3>
+              <p>Steps the dispenser's 24 V supply down to 5 V to run a relay timer that controls the solenoid valve.</p>
+              <ul><li>Soldered, with a machined clear acrylic front panel</li><li>Latency low enough to keep each dispense within a 0.03% error margin</li><li>Still in use on the machine</li></ul>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/pressuresim.png" alt="MATLAB plot of tank pressure versus elapsed time" class="card-img" loading="lazy">
+            <div class="card-body">
+              <h3>Compressor Simulation</h3>
+              <p>A MATLAB model of the air tank's pressure as the system dispenses and the compressor recharges.</p>
+              <ul><li>Takes each compressor's airflow ratings and tank size</li><li>Flags compressors that can't keep up, and proved accurate enough to base the decision on</li></ul>
+              <!-- EDIT: change the path if your PDF is somewhere else or has a different name -->
+              <p><a href="docs/simulinkdespensesim.pdf" target="_blank" rel="noopener">View the simulation code (PDF) →</a></p>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/dispense%20sysetm2.jpg" alt="Dispensing system frame and pneumatic lines over the line" class="card-img" loading="lazy">
+            <div class="card-body">
+              <h3>Structure and Materials</h3>
+              <p>The frame, mount and material choices that hold the system together.</p>
+              <ul><li>Manual XY axis and valve mount built from recycled parts</li><li>Mechanics of materials checks on the structure</li><li>Materials chosen to handle the fluid</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-page" style="padding: 2.5rem 0 0;">
+          <h3>Fluid Simulation: OpenFOAM to Fusion CFD</h3>
+          <p>To get the fluid dispensing evenly, I needed to understand how it would flow through the line. I spent about a week and a half running fluid simulations in OpenFOAM, setting up the constraints and the fluid's behavior by hand in the terminal. OpenFOAM didn't give me strong results, but working through it taught me how a CFD setup actually works under the hood. When I moved to Fusion's CFD trial, I got much better results, much faster, because of everything OpenFOAM had forced me to learn.</p>
+          <p>The fluid properties and simulation details are proprietary, so I can't share specifics or images here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="label">Takeaways</p>
+        <h2>Skills I built</h2>
+        <ul class="tags">
+          <li>Pneumatics</li><li>Circuit design</li><li>Soldering</li><li>Machining</li><li>MATLAB</li><li>Mechanics of materials</li><li>Material selection</li><li>Prototyping</li><li>OpenFOAM</li><li>Fusion CFD</li><li>Flow testing</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:emma.cumiford@gmail.com">emma.cumiford@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="index.html" class="logo">EMMA C.</a>
+    </div>
+  </footer>
+
+  <!-- stars + rocket scroll tracker + project filters -->
+  <script src="script.js"></script>
+</body>
+</html>

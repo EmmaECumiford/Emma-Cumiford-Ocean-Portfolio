@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emma Cumiford | Robotics Engineering</title>
+  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .email-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 1rem 0 1.5rem; font-size: 1.1rem; }
+    /* Buttons get a white background from the browser by default, so set the colors directly */
+    .copy-email { cursor: pointer; font: inherit; font-size: 0.9rem; border: 0; background: var(--accent, #4a90e2); color: #fff; }
+    .copy-email:hover, .copy-email:focus-visible { background: var(--accent, #4a90e2); color: #fff; filter: brightness(1.1); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (same on every page) ===== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">EMMA C.</a>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="internship.html">Internship</a>
+        <a href="about.html">About</a>
+        <a href="resume.html" class="nav-box">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <!-- Add a photo as images/hero.jpg and it shows up behind this automatically -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="label">Robotics Engineering · ASU</p>
+          <h1>Emma<br>Cumiford</h1>
+          <p>
+            Robotics engineering student building hardware for space and
+            autonomous systems, from NASA-tested lunar tools to production
+            dispensing systems. Working toward a career in life support systems.
+            Seeking internships in robotics systems, GNC, or aerospace engineering.
+          </p>
+          <div class="buttons">
+            <a href="projects.html" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STAT CARDS ===== -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat">
+          <!-- rocket icon -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
+            <path d="M24 4c7 6 10 14 8 24h-16c-2-10 1-18 8-24z"/>
+            <circle cx="24" cy="18" r="3.5"/>
+            <path d="M16 28l-6 6 7 1M32 28l6 6-7 1M20 36l4 8 4-8"/>
+          </svg>
+          <h3>NASA Programs</h3>
+          <p class="stat-value">3</p>
+          <p>Lunabotics · Micro-G NExT · L'Space</p>
+        </div>
+        <div class="stat">
+          <!-- people icon -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
+            <circle cx="24" cy="15" r="6"/>
+            <path d="M12 40c0-7 5-12 12-12s12 5 12 12"/>
+            <circle cx="10" cy="19" r="4"/><circle cx="38" cy="19" r="4"/>
+            <path d="M3 36c0-4 3-8 7-8M45 36c0-4-3-8-7-8"/>
+          </svg>
+          <h3>Team Led</h3>
+          <p class="stat-value">30+</p>
+          <p>Vice President, Next Level Devils</p>
+        </div>
+        <div class="stat">
+          <!-- gear icon -->
+          <svg viewBox="0 0 48 48" fill="none" stroke-width="1.5">
+            <circle cx="24" cy="24" r="7"/>
+            <path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/>
+            <circle cx="24" cy="24" r="14"/>
+          </svg>
+          <h3>B.S.E. Robotics</h3>
+          <p class="stat-value">2028</p>
+          <p>Arizona State University</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOP 3 PROJECTS ===== -->
+    <!-- Keep this to your 3 strongest. Everything else lives on projects.html -->
+    <section id="featured" class="section">
+      <div class="container">
+        <p class="label">Featured Work</p>
+        <h2>Top Projects</h2>
+      </div>
+      <div class="container">
+
+        <div class="feature">
+          <div class="feature-text">
+            <p class="label">Next Level Devils</p>
+            <h2>Micro-G NExT</h2>
+            <p>A spacewalk tool that collects a 4 mm lunar regolith sample while keeping the grains in their original orientation. I worked on the telescoping shaft, the iris door, and manufacturing, and the tool was tested at NASA's Neutral Buoyancy Laboratory.</p>
+            <ul class="tags"><li>Mechanism design</li><li>Manufacturing</li><li>Prototyping</li></ul>
+            <div class="buttons">
+              <a href="projects/micro-g-next.html" class="btn btn-primary">View Project</a>
+            </div>
+          </div>
+          <div class="feature-img">
+            <img src="images/CUPLEAstronaut.png" alt="CUPLE being tested underwater at NASA's Neutral Buoyancy Laboratory">
+          </div>
+        </div>
+
+        <div class="feature reverse">
+          <div class="feature-text">
+            <p class="label">Internship</p>
+            <h2>Dispensing System</h2>
+            <p>A pneumatic system that dispenses a non-Newtonian fluid for industrial manufacturing at RokPaper, accurate to within 0.03–0.09% of the target amount. I built the first two prototypes, and my control circuit is still in use on the machine.</p>
+            <ul class="tags"><li>Pneumatics</li><li>Circuits</li><li>CFD</li></ul>
+            <div class="buttons">
+              <a href="internship.html" class="btn btn-primary">View Internship</a>
+            </div>
+          </div>
+          <div class="feature-img">
+            <!-- CHECK: confirm with RokPaper this photo is OK to post (patent) -->
+            <img src="images/dispense%20system1.jpg" alt="Dispensing system prototype over the production line">
+          </div>
+        </div>
+      </div>
+
+      <svg class="wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110 C200 10 400 210 720 110 S1240 10 1440 110" opacity="0.9"/>
+        <path d="M0 120 C220 30 420 200 720 100 S1220 30 1440 120" opacity="0.6"/>
+        <path d="M0 100 C180 0 440 220 720 120 S1260 0 1440 100" opacity="0.5"/>
+        <path d="M0 130 C240 60 400 180 720 90 S1200 60 1440 130" opacity="0.35"/>
+        <path d="M0 90 C160 0 460 220 720 130 S1280 0 1440 90" opacity="0.25"/>
+        <path d="M0 140 C260 90 380 160 720 80 S1180 90 1440 140" opacity="0.2"/>
+      </svg>
+      <div class="container">
+
+        <div class="feature">
+          <div class="feature-text">
+            <p class="label">Next Level Devils · NASA Lunabotics</p>
+            <h2>Lunabotics 2027</h2>
+            <p>An autonomous lunar excavator for NASA's Lunabotics Challenge, accepted to compete this season. As Vice President and Lunabotics lead, I'm guiding the team and building the robot's whole software infrastructure.</p>
+            <ul class="tags"><li>Autonomy</li><li>Software architecture</li><li>Team leadership</li></ul>
+            <div class="buttons">
+              <a href="projects/lunabotics-2027.html" class="btn btn-primary">View Project</a>
+            </div>
+          </div>
+          <div class="feature-img">
+            <img src="images/Lunabotics%20procces1.png" alt="Lunabotics 2027 system hierarchy diagram">
+          </div>
+        </div>
+        <div class="buttons center">
+          <a href="projects.html" class="btn btn-outline">See all projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WORK IN PROGRESS ===== -->
+    <section id="wip" class="section">
+      <div class="container">
+        <p class="label">Work in Progress</p>
+        <h2>Currently Building</h2>
+        <p class="section-intro">Projects I'm in the middle of right now. Check back for updates.</p>
+        <div class="wip-grid">
+          <a href="projects/personal-pcb.html" class="wip-card">
+            <img src="images/lilypad.png" alt="Monet painting of water lilies, the inspiration for the lamp" class="card-img" loading="lazy">
+            <div class="card-body">
+              <span class="status">Brainstorming</span>
+              <p class="org">Personal Project</p>
+              <h3>Lily Pad Touch Lamp</h3>
+              <p>A lily pad shaped PCB you can touch to light up LEDs underneath, turning it into a little goldfish bowl lamp.</p>
+              <!-- EDIT: update the % as you go (both numbers) -->
+              <div class="progress">
+                <div class="progress-label"><span>Progress</span><span>5%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="--progress: 5%"></div></div>
+              </div>
+              <span class="arrow">Follow the build →</span>
+            </div>
+          </a>
+          <a href="projects/co2-recycling.html" class="wip-card">
+            <img src="images/CO2.jpg" alt="Planted aquarium with red plants" class="card-img" loading="lazy">
+            <div class="card-body">
+              <span class="status">Component selection</span>
+              <p class="org">Personal Project</p>
+              <h3>CO₂ Recycling Life Support</h3>
+              <p>Capturing the CO₂ I breathe out and feeding it to the plants in my fish tank, a small-scale take on life support recycling.</p>
+              <!-- EDIT: update the % as you go (both numbers) -->
+              <div class="progress">
+                <div class="progress-label"><span>Progress</span><span>15%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="--progress: 15%"></div></div>
+              </div>
+              <span class="arrow">Follow the build →</span>
+            </div>
+          </a>
+          <a href="projects/lunabotics-2027.html" class="wip-card">
+            <img src="images/lunabotics%20proccess2.png" alt="Lunabotics 2027 subsystem breakdown" class="card-img" loading="lazy">
+            <div class="card-body">
+              <span class="status">2026–2027 season</span>
+              <p class="org">Next Level Devils · NASA Lunabotics</p>
+              <h3>Lunabotics 2027</h3>
+              <p>This year's autonomous lunar excavator. Accepted to compete, with the PDR done and the software stack in design.</p>
+              <!-- EDIT: update the % as you go (both numbers) -->
+              <div class="progress">
+                <div class="progress-label"><span>Progress</span><span>25%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="--progress: 25%"></div></div>
+              </div>
+              <span class="arrow">Follow the build →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPLORE THE OTHER PAGES ===== -->
+    <section class="section">
+      <div class="container">
+        <p class="label">Explore</p>
+        <h2>More about me</h2>
+        <div class="explore-grid">
+          <a href="projects.html" class="explore-card">
+            <h3>All Projects</h3>
+            <p>Club, class, and research projects, with the details behind each one.</p>
+            <span class="arrow">Browse projects →</span>
+          </a>
+          <a href="internship.html" class="explore-card">
+            <h3>Internship</h3>
+            <p>The dispensing system at RokPaper, its control circuit, and CFD in OpenFOAM and Fusion.</p>
+            <span class="arrow">See my internship →</span>
+          </a>
+          <a href="about.html" class="explore-card">
+            <h3>About Me</h3>
+            <p>Leadership, certifications, and what I do outside engineering.</p>
+            <span class="arrow">Get to know me →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <p class="label">Toolkit</p>
+        <h2>Skills</h2>
+        <div class="skills">
+          <div><h3>Design &amp; Modeling</h3><ul><li>SOLIDWORKS</li><li>NX Siemens</li><li>Onshape</li><li>AutoCAD</li><li>KiCad</li></ul></div>
+          <div><h3>Fabrication</h3><ul><li>CNC machining</li><li>3D printing</li><li>Laser cutting</li><li>Soldering</li><li>Rapid prototyping</li></ul></div>
+          <div><h3>Programming</h3><ul><li>C</li><li>Python</li><li>MATLAB</li><li>Java</li><li>C#</li></ul></div>
+          <div><h3>Analysis</h3><ul><li>OpenFOAM and Fusion (CFD)</li><li>MATLAB simulation</li><li>Mechanics of materials</li><li>Circuit and PCB design</li><li>Technical proposal writing</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section">
+      <div class="container contact">
+        <p class="label">Contact</p>
+        <h2>Get in touch</h2>
+        <p>Open to internships in robotics systems, GNC, and life support engineering.</p>
+        <!-- Email shown as text too, because "mailto" links only work if the visitor has an email app set up -->
+        <p class="email-line">
+          <a href="mailto:emma.cumiford@gmail.com">emma.cumiford@gmail.com</a>
+          <button type="button" class="btn btn-primary copy-email" data-email="emma.cumiford@gmail.com">Copy email</button>
+        </p>
+        <div class="buttons center">
+          <a href="https://www.linkedin.com/in/emmacumiford" class="btn btn-outline" target="_blank">LinkedIn</a>
+          <a href="resume.html" class="btn btn-outline">Resume</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:emma.cumiford@gmail.com">emma.cumiford@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="index.html" class="logo">EMMA C.</a>
+    </div>
+  </footer>
+
+  <!-- stars + rocket scroll tracker + project filters -->
+  <script src="script.js"></script>
+  <script>
+    // Copy email button: copies the address and briefly says "Copied!"
+    document.querySelectorAll('.copy-email').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.email);
+          btn.textContent = 'Copied!';
+        } catch (e) {
+          btn.textContent = btn.dataset.email;
+        }
+        setTimeout(() => { btn.textContent = 'Copy email'; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

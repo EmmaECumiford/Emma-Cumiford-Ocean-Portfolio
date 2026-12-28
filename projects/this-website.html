@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This Website | Emma Cumiford</title>
+  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* ===== The portal: a live, shrunken copy of this page ===== */
+    .portal { display: block; max-width: 640px; margin: 2rem auto 0.5rem; text-decoration: none; text-align: center; }
+    .portal-frame {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+      border: 2px solid var(--accent, #4a90e2); border-radius: 12px;
+      box-shadow: 0 0 40px rgba(74, 144, 226, 0.35);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .portal:hover .portal-frame, .portal:focus-visible .portal-frame { transform: scale(1.02); box-shadow: 0 0 60px rgba(74, 144, 226, 0.55); }
+    /* The iframe is drawn 2.5x bigger, then shrunk to 40%, so it looks like a mini screenshot */
+    .portal-frame iframe {
+      position: absolute; top: 0; left: 0; width: 250%; height: 250%;
+      transform: scale(0.4); transform-origin: top left; border: 0; pointer-events: none;
+    }
+    .portal-label { display: inline-block; margin-top: 1rem; font-weight: 600; font-size: 1.1rem; }
+    /* ===== Portal travel effect ===== */
+    /* 1. The page preview gets sucked into the middle, spinning */
+    .portal.entering .portal-frame { animation: suck-in 0.9s cubic-bezier(.6,0,.4,1) forwards; }
+    @keyframes suck-in { to { transform: rotate(720deg) scale(0); opacity: 0; } }
+
+    /* 2. A swirling vortex opens up from the portal and swallows the screen */
+    .warp { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+    .vortex {
+      position: absolute; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 6%, #bfe4ff 12%, #4a90e2 28%, #23306e 50%, rgba(10,14,39,0) 70%);
+      animation: vortex-open 1.1s cubic-bezier(.6,0,.4,1) forwards;
+    }
+    /* Spinning light bands inside the vortex, turning opposite ways */
+    .vortex::before, .vortex::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      -webkit-mask: radial-gradient(circle, transparent 8%, #000 28%, transparent 68%);
+              mask: radial-gradient(circle, transparent 8%, #000 28%, transparent 68%);
+    }
+    .vortex::before { background: repeating-conic-gradient(rgba(255,255,255,.6) 0 5deg, transparent 5deg 20deg); animation: spin 0.6s linear infinite; }
+    .vortex::after  { background: repeating-conic-gradient(rgba(125,211,252,.5) 0 3deg, transparent 3deg 14deg); animation: spin 0.9s linear infinite reverse; }
+    @keyframes vortex-open {
+      0%   { transform: scale(0.05) rotate(0deg); }
+      60%  { transform: scale(3) rotate(220deg); }
+      100% { transform: scale(18) rotate(540deg); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 3. A white flash right before you come out the other side */
+    .flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: flash-in 0.3s ease-in 0.85s forwards; }
+    @keyframes flash-in { to { opacity: 1; } }
+
+    /* 4. Arriving: the flash fades and the vortex closes behind you */
+    .warp.arrive .vortex { animation: vortex-close 0.9s cubic-bezier(.4,0,.6,1) forwards; }
+    .warp.arrive .flash { opacity: 1; animation: flash-out 0.6s ease-out forwards; }
+    @keyframes vortex-close { from { transform: scale(18) rotate(0deg); } to { transform: scale(0) rotate(-540deg); } }
+    @keyframes flash-out { to { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portal-frame { transition: none; }
+    }
+    /* Inside the preview copy, the portal turns into a plain box so it doesn't go on forever */
+    .portal-end { aspect-ratio: 16 / 10; display: grid; place-items: center; border: 2px dashed rgba(255,255,255,0.3); border-radius: 12px; opacity: 0.7; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (same on every page) ===== -->
+  <header class="nav page-nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">EMMA C.</a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html" class="active">Projects</a>
+        <a href="../internship.html">Internship</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.html" class="nav-box">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container project-page">
+    <a href="../projects.html" class="back-link">← All projects</a>
+
+    <h1>This Website</h1>
+    <p class="project-meta">Personal project · HTML, CSS and JavaScript · Hosted free on GitHub Pages</p>
+
+    <h2>Overview</h2>
+    <p>You're looking at it. I wanted a portfolio that felt like me instead of a template, so I built this site from plain HTML, CSS and JavaScript, with no website builder, and host it for free on GitHub Pages. The space theme isn't just decoration: most of my work is aimed at space and the ocean, and I wanted the site to feel like where I want to go.</p>
+
+    <h2>See it in action</h2>
+    <p>This project is best experienced live. Click below.</p>
+
+    <a href="this-website.html" class="portal" id="portal">
+      <div class="portal-frame" id="portal-frame">
+        <iframe src="this-website.html?preview=1" title="Preview of this page" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+      </div>
+      <span class="portal-label">Click here to see the project in action!</span>
+    </a>
+    <p style="text-align: center; opacity: 0.7; font-size: 0.9rem;">(Yes, it's this page. That's the project.)</p>
+
+    <h2>What the JavaScript does</h2>
+    <ul>
+      <li><strong>Starfield:</strong> the stars drifting behind every page</li>
+      <li><strong>Rocket scroll tracker:</strong> shows how far down the page you've scrolled</li>
+      <li><strong>Project filters:</strong> the buttons on the Projects page that sort projects by club, class or status</li>
+      <li><strong>Copy email button:</strong> copies my address on the home page, for visitors whose computer has no email app set up</li>
+      <li><strong>This portal:</strong> a live, shrunken copy of this page that loads itself. Click it and the page spins into a vortex, flashes, and drops you back out on the other side</li>
+    </ul>
+
+    <h2>How I built it</h2>
+    <!-- EDIT: make this match how you actually built it -->
+    <p>I built the site using JavaScript and HTML, using an AI assistant when I got stuck, then customized, debugged and maintained it myself. I can explain and fix every part of it, which is the real skill. Along the way I learned how pages link together, how CSS rules override each other, why file names have to match exactly, and how to keep a site fast by compressing images.</p>
+
+    <h2>Challenges</h2>
+    <ul>
+      <li><strong>File names:</strong> GitHub Pages cares about capital letters and spelling, so one extra letter in a photo's name breaks it</li>
+      <li><strong>CSS conflicts:</strong> fixing spacing and stretched photos meant learning which rules win when two disagree</li>
+      <li><strong>The infinite portal:</strong> a page that shows itself would load itself forever, so the preview copy swaps its own portal for a plain box</li>
+    </ul>
+
+    <!-- EDIT: put in your real GitHub repo link -->
+    <p><a href="https://github.com/emmaecumiford" target="_blank" rel="noopener">View the source code on GitHub →</a></p>
+
+    <h2>Tools</h2>
+    <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li><li>VS Code</li></ul>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:emma.cumiford@gmail.com">emma.cumiford@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="../index.html" class="logo">EMMA C.</a>
+    </div>
+  </footer>
+
+  <!-- stars + rocket scroll tracker + project filters -->
+  <script src="../script.js"></script>
+  <script>
+    {
+      const portal = document.getElementById('portal');
+      const frame = document.getElementById('portal-frame');
+      const isPreview = new URLSearchParams(location.search).has('preview');
+
+      if (isPreview) {
+        // We're the tiny copy inside the portal: stop the loop here
+        frame.innerHTML = '<div class="portal-end">∞</div>';
+        frame.className = '';
+        portal.removeAttribute('href');
+      } else {
+        // We're the real page: travel through the portal, then land on this same page
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Builds the vortex overlay, centered on a point on the screen
+        const makeWarp = (x, y, arriving) => {
+          const warp = document.createElement('div');
+          warp.className = arriving ? 'warp arrive' : 'warp';
+          warp.innerHTML = '<div class="vortex"></div><div class="flash"></div>';
+          warp.firstChild.style.left = x + 'px';
+          warp.firstChild.style.top = y + 'px';
+          document.body.appendChild(warp);
+          return warp;
+        };
+
+        // Going in
+        portal.addEventListener('click', (e) => {
+          if (reduceMotion) return;
+          e.preventDefault();
+          const box = frame.getBoundingClientRect();
+          makeWarp(box.left + box.width / 2, box.top + box.height / 2, false);
+          portal.classList.add('entering');
+          setTimeout(() => {
+            try { sessionStorage.setItem('cameThroughPortal', '1'); } catch (err) {}
+            location.href = portal.href;
+          }, 1150);
+        });
+
+        // Coming out the other side
+        let arrived = false;
+        try {
+          arrived = sessionStorage.getItem('cameThroughPortal') === '1';
+          sessionStorage.removeItem('cameThroughPortal');
+        } catch (err) {}
+        if (arrived && !reduceMotion) {
+          window.scrollTo(0, 0);
+          const warp = makeWarp(window.innerWidth / 2, window.innerHeight / 2, true);
+          setTimeout(() => warp.remove(), 1000);
+        }
+      }
+    }
+  </script>
+</body>
+</html>

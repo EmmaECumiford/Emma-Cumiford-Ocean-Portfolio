@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CO₂ Recycling Life Support | Emma Cumiford</title>
+  <meta name="description" content="Robotics engineering portfolio of Emma Cumiford, Arizona State University.">
+  <!-- Free fonts from Google Fonts: Michroma (wide headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (same on every page) ===== -->
+  <header class="nav page-nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">EMMA C.</a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html" class="active">Projects</a>
+        <a href="../internship.html">Internship</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.html" class="nav-box">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container project-page">
+    <a href="../projects.html" class="back-link">← All projects</a>
+
+    <h1>CO₂ Recycling Life Support</h1>
+    <p class="project-meta">Personal project · Brainstorming and component selection</p>
+
+    <img src="../images/CO2.jpg" alt="Planted aquarium that the system will feed with CO₂" class="project-hero">
+
+    <h2>Overview</h2>
+    <p>My goal is to work in life support systems, which have to recycle what the crew breathes out. I have two fish tanks, and both are already fairly closed-loop systems, so I decided to start working toward that goal at home.</p>
+    <p>Each tank is named after a planet, and for my Mars tank I want vibrant red plants. Those reds usually need added CO₂, but aquarium CO₂ systems are expensive. Every breath I exhale is about 4% CO₂, so I set myself a challenge: capture the CO₂ I breathe out, clean and concentrate it, and use it to feed the plants in my tank.</p>
+
+    <h2>Current phase: component selection</h2>
+    <p>Right now I'm choosing the components for each stage of the system, with a budget under $200.</p>
+    <ul>
+      <li><strong>Intake:</strong> a mouthpiece with a one-way valve, so I only exhale into the system and always breathe in room air.</li>
+      <li><strong>Breath filter:</strong> a disposable bacterial/viral breathing filter to catch saliva and aerosols before they reach the damp parts of the system.</li>
+      <li><strong>Water removal:</strong> a condensation trap to drop out most of the moisture as liquid, then silica gel to remove what's left. Silica gel grabs water much more strongly than oxygen, nitrogen or CO₂, and it can be reused by baking it at about 120 °C.</li>
+      <li><strong>CO₂ capture:</strong> zeolite beads, which adsorb CO₂ while nitrogen and oxygen pass through and vent. Heating the zeolite releases the captured CO₂.</li>
+      <li><strong>Dust filter:</strong> a fine membrane filter after the silica and zeolite, so bead dust doesn't clog the valves or the diffuser.</li>
+      <!-- EDIT: add the tubing material once you pick it -->
+      <li><strong>Tubing:</strong> still choosing the material.</li>
+      <li><strong>Storage (still deciding):</strong>
+        <ul>
+          <li>Option A: heat the zeolite all at once and store the released CO₂ at near-ambient pressure in a gas bag.</li>
+          <li>Option B: keep the CO₂ stored in the zeolite itself and heat it a little at a time, releasing only what the tank needs, with no pressure vessel at all.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Process</h2>
+    <p>The system works like a small life support loop. My exhaled breath passes through a one-way valve and a breath filter, then a water trap and silica gel to dry it. Next it flows through a zeolite bed that captures the CO₂ and vents the nitrogen and oxygen. When the bed is heated, it releases concentrated CO₂ into storage. From there it's dosed into the tank through a low-pressure reactor or bell diffuser, and a check valve keeps tank water from siphoning back into the dry side of the system.</p>
+
+    <figure>
+      <img src="../images/CO2blockdiagram.png" alt="Block diagram of the CO₂ recycling system" class="project-hero">
+      <figcaption>How breath moves from intake to the tank, through filtering, drying, capture, storage and dosing.</figcaption>
+    </figure>
+
+    <h2>Sensing and control</h2>
+    <p>A microcontroller ties it together. It reads the tank's pH, which tracks dissolved CO₂, and turns dosing on or off to hold CO₂ in a range that's good for plants and safe for fish. Dosing shuts off at night, when plants stop using CO₂, and a drop checker in the tank works as a non-electronic backup.</p>
+    <p>Other sensors track humidity after the silica, zeolite temperature during heating, and CO₂ concentration before and after capture, so I can measure how well the system actually works.</p>
+
+    <h2>Progress</h2>
+    <!-- EDIT: update the % as you go (both numbers) -->
+    <div class="progress">
+      <div class="progress-label"><span>Overall</span><span>15%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="--progress: 15%"></div></div>
+    </div>
+
+    <h2>Build log</h2>
+    <!-- Add the newest update at the TOP: copy one <li> block -->
+    <ul class="timeline">
+      <li>
+        <p class="when">Dec 2026</p>
+        <h3>Concept and component selection</h3>
+        <p>Mapped out the full system, from intake to dosing, and started choosing parts for each stage. Still deciding between two storage approaches and picking the tubing material.</p>
+      </li>
+    </ul>
+
+    <h2>Results</h2>
+    <p>Still in progress. Results will go here once the system is running.</p>
+
+    <h2>Tools</h2>
+    <ul class="tags"><li>Life support</li><li>Gas separation</li><li>Sensors</li><li>Microcontrollers</li></ul>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Emma Cumiford</span>
+      <span>
+        <a href="mailto:emma.cumiford@gmail.com">emma.cumiford@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/emmacumiford" target="_blank">LinkedIn</a>
+      </span>
+      <a href="../index.html" class="logo">EMMA C.</a>
+    </div>
+  </footer>
+
+  <!-- stars + rocket scroll tracker + project filters -->
+  <script src="../script.js"></script>
+</body>
+</html>
