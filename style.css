@@ -2,13 +2,18 @@
    COLORS, FONTS & SIZES — change these to restyle the whole site
    =========================================== */
 :root {
-  --accent: #4a90e2;          /* main blue: buttons, labels, frames */
-  --accent-light: #7fb4f0;    /* hover + glow */
-  --text: #e8edf5;            /* main text */
-  --muted: #9aa7b8;           /* secondary text */
-  --bg: #05070b;              /* page background (near black) */
-  --card: #0b1624;            /* dark navy cards */
-  --border: rgba(74, 144, 226, 0.25);
+  --accent: #57cfd3;          /* aqua: buttons, labels, frames */
+  --accent-light: #eef3c2;    /* sunlight cream: links + hover */
+  --on-accent: #04222e;       /* text on top of aqua buttons */
+  --text: #f1f8f8;            /* main text */
+  --muted: #b9d0d8;           /* secondary text */
+  --bg: #04121f;              /* page background (deep water) */
+  --card: #06202f;            /* dark water cards */
+  --border: rgba(87, 207, 211, 0.28);
+  /* zone colors on the home page: top and bottom of each zone */
+  --sun-top: #147a8a;       --sun-bottom: #0c5f76;
+  --twilight-top: #0b4a6d;  --twilight-bottom: #09324f;
+  --midnight-top: #072238;  --midnight-bottom: #01060d;
   --radius: 6px;
   --max-width: 1100px;
   --font-display: "Michroma", "Arial Black", sans-serif;  /* wide heading font */
@@ -19,12 +24,12 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
-html { background: var(--bg); }
+html { background: linear-gradient(#0b4258, var(--bg) 900px) var(--bg); }
 
 body {
   font-family: var(--font-body);
   color: var(--text);
-  background: transparent;   /* lets the starfield show through */
+  background: transparent;   /* lets the ocean show through */
   line-height: 1.65;
   overflow-x: hidden;
 }
@@ -105,20 +110,6 @@ p + p { margin-top: 1rem; }
   align-items: center;
   padding: 120px 0 80px;
 }
-/* Blue "planet glow" behind the hero. It's a separate layer that extends
-   below the hero and fades out completely, so there's no hard edge. */
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  bottom: -40vh;            /* reaches past the hero so the fade can finish */
-  z-index: -1;              /* behind the text, in front of the stars */
-  pointer-events: none;
-  background: radial-gradient(ellipse 40% 55% at 78% 35%,
-    rgba(29, 79, 143, 0.75) 0%,
-    rgba(12, 35, 64, 0.45) 45%,
-    rgba(12, 35, 64, 0) 100%);
-}
 .hero-content { max-width: 560px; }
 .hero h1 {
   font-size: clamp(2.4rem, 6vw, 4rem);
@@ -138,13 +129,13 @@ p + p { margin-top: 1rem; }
   border: 1px solid var(--accent);
   transition: background 0.2s, box-shadow 0.2s, color 0.2s;
 }
-.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover {
   background: var(--accent-light);
-  box-shadow: 0 0 20px rgba(74, 144, 226, 0.6);
+  box-shadow: 0 0 20px rgba(87, 207, 211, 0.6);
 }
 .btn-outline { color: var(--text); }
-.btn-outline:hover { background: var(--accent); color: #fff; }
+.btn-outline:hover { background: var(--accent); color: var(--on-accent); }
 
 /* ===== Stat cards ===== */
 .stats {
@@ -177,7 +168,7 @@ p + p { margin-top: 1rem; }
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.2;
-  filter: drop-shadow(0 0 4px rgba(74, 144, 226, 0.8));
+  filter: drop-shadow(0 0 4px rgba(87, 207, 211, 0.8));
 }
 
 /* ===== Sections ===== */
@@ -230,7 +221,7 @@ p + p { margin-top: 1rem; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: repeating-linear-gradient(45deg, #0b1624, #0b1624 10px, #0f1d30 10px, #0f1d30 20px);
+  background: repeating-linear-gradient(45deg, #06202f, #06202f 10px, #0a2c3f 10px, #0a2c3f 20px);
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -248,7 +239,7 @@ p + p { margin-top: 1rem; }
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--accent);
-  box-shadow: 0 0 30px rgba(74, 144, 226, 0.35);
+  box-shadow: 0 0 30px rgba(87, 207, 211, 0.35);
 }
 .about p { color: var(--muted); }
 
@@ -337,7 +328,7 @@ p + p { margin-top: 1rem; }
   transition: all 0.2s;
 }
 .filter-btn:hover { color: var(--text); border-color: var(--accent); }
-.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 /* ===== Project cards (Projects page) ===== */
 .project-grid {
@@ -440,56 +431,6 @@ p + p { margin-top: 1rem; }
 }
 .photo-grid figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
 
-/* ===== Starfield (made by script.js) ===== */
-.starfield {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;            /* behind all page content */
-  pointer-events: none;
-}
-
-/* ===== Rocket scroll tracker (made by script.js) ===== */
-.scroll-tracker {
-  position: fixed;
-  right: 28px;
-  top: 15vh;
-  height: 70vh;           /* length of the line */
-  width: 1px;
-  background: rgba(74, 144, 226, 0.2);   /* unfilled part of the line */
-  z-index: 20;
-  pointer-events: none;
-}
-.track-fill {
-  width: 100%;
-  height: 0;
-  background: var(--accent);
-  box-shadow: 0 0 6px var(--accent);
-}
-.rocket {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 26px;
-  transform: translate(-50%, -35%);
-  filter: drop-shadow(0 0 4px rgba(74, 144, 226, 0.8));
-}
-.rocket svg { width: 100%; height: auto; stroke: var(--text); }
-.rocket svg path:not(.flame) { fill: var(--bg); }   /* solid body hides the line behind it */
-.rocket .flame {
-  stroke: var(--accent-light);
-  transform-origin: 12px 6px;
-  animation: flicker 0.25s ease-in-out infinite alternate;
-}
-@keyframes flicker {
-  from { transform: scaleY(0.6); opacity: 0.6; }
-  to   { transform: scaleY(1.1); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rocket .flame { animation: none; }
-}
-
 /* ===== Phones ===== */
 @media (max-width: 760px) {
   .nav-inner { flex-direction: column; height: auto; padding-top: 1rem; padding-bottom: 0.5rem; gap: 0.6rem; }
@@ -505,7 +446,6 @@ p + p { margin-top: 1rem; }
   .headshot { margin: 0 auto; width: 170px; }
   .section { padding: 4rem 0; }
   .scroll-tracker { right: 10px; }
-  .rocket { width: 18px; }
 }
 
 /* ===== Work in progress cards ===== */
@@ -562,7 +502,7 @@ p + p { margin-top: 1rem; }
 /* progress bar: set the width with style="--progress: 40%" */
 .progress { margin-top: auto; padding-top: 1.2rem; }
 .progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
-.progress-track { height: 4px; background: rgba(74, 144, 226, 0.15); border-radius: 999px; overflow: hidden; }
+.progress-track { height: 4px; background: rgba(87, 207, 211, 0.15); border-radius: 999px; overflow: hidden; }
 .progress-fill {
   height: 100%;
   width: var(--progress, 0%);
@@ -590,56 +530,122 @@ p + p { margin-top: 1rem; }
   margin-top: 2rem;
 }
 
-/* ===== Rocket flip ===== */
-/* Uses "rotate" instead of "transform", so it won't fight your scroll tracker's movement */
-.rocket { transition: rotate 0.4s ease, opacity 0.2s; }
-.rocket.going-up { rotate: none; }
-.rocket.going-up svg { rotate: 180deg; }
-.rocket svg { transition: rotate 0.4s ease; }
-.rocket.exploded { opacity: 0; }
+/* ===== Bubbles + marine snow (made by script.js) ===== */
+.specks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
 
-/* New rocket falls in from the top of the screen */
-.rocket.respawning { animation: rocket-drop 0.9s cubic-bezier(.3, 1.4, .5, 1); }
-@keyframes rocket-drop {
-  from { translate: 0 -100vh; }
-  to   { translate: 0 0; }
+/* ===== Dive tracker (made by script.js) ===== */
+.scroll-tracker {
+  position: fixed;
+  right: 46px;
+  top: 15vh;
+  height: 66vh;           /* length of the line */
+  width: 1px;
+  background: rgba(241, 248, 248, 0.3);   /* part you haven't reached yet */
+  z-index: 20;
+  pointer-events: none;
+}
+.track-fill { width: 100%; height: 0; background: var(--accent-light); }
+.tick { position: absolute; left: -4px; width: 9px; height: 1px; background: rgba(241, 248, 248, 0.7); }  /* zone borders */
+.diver { position: absolute; left: 50%; width: var(--w); translate: -50% -50%; opacity: 0.38; transition: opacity 0.6s; }
+.diver.active { opacity: 1; z-index: 1; }
+.diver svg { display: block; width: 100%; height: auto; overflow: visible; fill: #f1f8f8; }
+.diver .line { fill: none; stroke: #0b3a52; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.diver .eye { fill: #0b3a52; }
+.diver .fang { fill: none; stroke: #f1f8f8; stroke-width: 1.4; }
+.diver .rod { fill: none; stroke: #f1f8f8; stroke-width: 2; }
+.diver .lure { fill: #d6fffb; }
+.diver .lure-glow { fill: #4ff5e6; opacity: 0.4; animation: pulse 2.4s ease-in-out infinite; transform-origin: 12px 13px; }
+.readout { position: absolute; top: calc(100% + 34px); right: -30px; text-align: right; white-space: nowrap; line-height: 1.35; font-size: 0.8rem; }
+.readout b { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+.readout span, .readout em { display: none; color: var(--muted); }
+@media (min-width: 1400px) { .readout span, .readout em { display: block; } }
+@keyframes pulse { 50% { opacity: 0.85; transform: scale(1.25); } }
+
+/* ===== Ocean zones (home page, made by ocean-home.js) ===== */
+.dive { position: relative; --muted: #d3e4e9; }
+.dive .label { color: var(--accent-light); }
+.dive .label::before { background: var(--accent-light); }
+.ocean { position: absolute; inset: 0; z-index: -3; overflow: clip; pointer-events: none; }
+.zone { position: absolute; left: 0; right: 0; }
+.zone-sunlight { --top: var(--sun-top); --bottom: var(--sun-bottom); }
+.zone-twilight { --top: var(--twilight-top); --bottom: var(--twilight-bottom); --above: var(--sun-bottom); }
+.zone-midnight { --top: var(--midnight-top); --bottom: var(--midnight-bottom); --above: var(--twilight-bottom); }
+.zone { background: linear-gradient(var(--top), var(--bottom)); }
+.zone-edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 110px; }
+.zone-edge .e1 { fill: color-mix(in srgb, var(--top) 30%, var(--above)); }
+.zone-edge .e2 { fill: color-mix(in srgb, var(--top) 62%, var(--above)); }
+.zone-edge .e3 { fill: var(--top); }
+
+/* zone name down the left side, stays on screen while you're in that zone */
+.zone-name {
+  position: sticky;
+  top: 34vh;
+  width: max-content;
+  margin-left: 26px;
+  padding-top: 40px;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(241, 248, 248, 0.75);
+}
+.zone-name span { text-transform: none; letter-spacing: 0.04em; opacity: 0.8; margin-top: 0.8rem; }
+
+/* sunlight coming through the surface */
+.sun {
+  position: absolute; top: 0; right: 0; width: min(900px, 90vw); height: 620px;
+  background: radial-gradient(ellipse 62% 70% at 82% 0%, rgba(240, 244, 200, 0.95), rgba(160, 222, 206, 0.55) 38%, rgba(20, 122, 138, 0) 100%);
+}
+.rays {
+  position: absolute; top: 0; left: 0; right: 0; height: 1100px;
+  background: repeating-conic-gradient(from 176deg at 86% -120px,
+    rgba(238, 243, 194, 0.13) 0deg 5deg, transparent 5deg 9deg, rgba(238, 243, 194, 0.08) 9deg 12deg, transparent 12deg 19deg);
+  -webkit-mask-image: linear-gradient(#000 20%, transparent);
+  mask-image: linear-gradient(#000 20%, transparent);
 }
 
-/* ===== Blue space explosion ===== */
-.boom { position: fixed; width: 0; height: 0; z-index: 9999; pointer-events: none; }
-.boom-flash, .boom-ring, .spark { position: absolute; border-radius: 50%; translate: -50% -50%; }
-.boom-flash {
-  width: 160px; height: 160px;
-  background: radial-gradient(circle, #fff 0%, #7dd3fc 35%, rgba(74, 144, 226, 0) 70%);
-  animation: boom-flash 0.9s ease-out forwards;
-}
-.boom-ring {
-  width: 40px; height: 40px; border: 3px solid #7dd3fc;
-  animation: boom-ring 1.3s ease-out forwards;
-}
-.spark {
-  width: 6px; height: 6px; box-shadow: 0 0 8px currentColor;
-  animation: spark-fly 1.8s cubic-bezier(.15,.7,.3,1) forwards;
-}
-@keyframes boom-flash { from { scale: 0.2; opacity: 1; } to { scale: 1.6; opacity: 0; } }
-@keyframes boom-ring  { from { scale: 0.5; opacity: 1; } to { scale: 6; opacity: 0; } }
-@keyframes spark-fly {
-  from { transform: translate(0, 0) scale(1); opacity: 1; }
-  to   { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
-}
+.creature { position: absolute; left: var(--x); width: var(--size); translate: -50% -50%; opacity: var(--tone); color: #07394c; }
+.creature svg { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
+.creature .cut { fill: var(--cut, #167385); stroke: var(--cut, #167385); }
+.creature .cut[fill="none"] { fill: none; }
+.creature .thread { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.creature .teeth { fill: none; stroke: #c9f3f5; stroke-width: 1.1; stroke-linecap: round; }
+.creature .beam { fill: #f4f2b0; opacity: 0.14; }
+.creature .halo { animation: glimmer 3.2s ease-in-out infinite; animation-delay: var(--delay); }
+.creature.flip svg { scale: -1 1; }
+.creature p { width: max-content; position: relative; left: 50%; translate: -50% 0; font-size: 0.72rem; line-height: 1.35; text-align: center; margin-top: 0.5rem; color: #e4f2f3; }
+.creature em { display: block; opacity: 0.85; }
+.swim { animation: bob var(--time) ease-in-out var(--delay) infinite alternate; }
+.cross { left: 0; translate: 0 -50%; animation: swim-left var(--time) linear var(--delay) infinite; }
+.cross.flip { animation-name: swim-right; }
+/* body color changes with depth */
+.art-octopus, .art-submersible { color: #5f9fb8; --cut: #0b3f5e; }
+.art-lanternfish { color: #0a2136; --cut: #6fa9c4; }
+.art-spermwhale { color: #1d4a68; --cut: #061c2e; }
+.art-viperfish, .art-gulper, .art-whipnose, .art-atolla { color: #14394f; --cut: #2b6480; }
+.seafloor { position: absolute; left: 0; bottom: 0; width: 100%; height: 170px; fill: #000308; }
+.seafloor .far { fill: #071a29; }
 
-/* Small screen shake when the rocket explodes (the stars stay still) */
-.shaking main, .shaking header, .shaking footer { animation: shake 0.6s ease-in-out; }
-@keyframes shake {
-  0%, 100% { translate: 0 0; }
-  15% { translate: -6px 3px; }
-  30% { translate: 5px -4px; }
-  45% { translate: -4px 2px; }
-  60% { translate: 3px -2px; }
-  75% { translate: -2px 1px; }
-}
+@keyframes bob { from { transform: translate(-8px, -7px) rotate(-1.5deg); } to { transform: translate(8px, 7px) rotate(1.5deg); } }
+@keyframes swim-left { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+@keyframes swim-right { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+@keyframes glimmer { 50% { opacity: 0.45; } }
 
+@media (max-width: 1240px) { .creature p { display: none; } .zone-name { margin-left: 8px; font-size: 0.6rem; } }
+@media (max-width: 760px) {
+  .scroll-tracker { right: 18px; }
+  .diver { width: calc(var(--w) * 0.6); }
+  .diver:not(.active) { opacity: 0.2; }
+  .readout { right: -10px; top: calc(100% + 20px); font-size: 0.7rem; padding: 0 0.4rem; border-radius: 4px; background: rgba(4, 18, 31, 0.75); }
+  .creature.art-viperfish { --x: 28vw !important; }
+  .creature.art-gulper { --x: 34vw !important; }
+  .creature { width: calc(var(--size) * 0.6); opacity: calc(var(--tone) * 0.75); }
+  .creature.no-phone, .zone-name span { display: none; }
+  .zone-name { margin-left: 2px; font-size: 0.5rem; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .rocket, .rocket.respawning { transition: none; animation: none; }
-  .shaking main, .shaking header, .shaking footer { animation: none; }
+  .swim, .cross, .creature .halo, .diver .lure-glow { animation: none; }
+  .cross { left: 60vw; }
 }

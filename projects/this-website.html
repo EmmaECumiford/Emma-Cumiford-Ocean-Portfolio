@@ -15,11 +15,11 @@
     .portal { display: block; max-width: 640px; margin: 2rem auto 0.5rem; text-decoration: none; text-align: center; }
     .portal-frame {
       position: relative; aspect-ratio: 16 / 10; overflow: hidden;
-      border: 2px solid var(--accent, #4a90e2); border-radius: 12px;
-      box-shadow: 0 0 40px rgba(74, 144, 226, 0.35);
+      border: 2px solid var(--accent, #57cfd3); border-radius: 12px;
+      box-shadow: 0 0 40px rgba(87, 207, 211, 0.35);
       transition: transform 0.3s, box-shadow 0.3s;
     }
-    .portal:hover .portal-frame, .portal:focus-visible .portal-frame { transform: scale(1.02); box-shadow: 0 0 60px rgba(74, 144, 226, 0.55); }
+    .portal:hover .portal-frame, .portal:focus-visible .portal-frame { transform: scale(1.02); box-shadow: 0 0 60px rgba(87, 207, 211, 0.55); }
     /* The iframe is drawn 2.5x bigger, then shrunk to 40%, so it looks like a mini screenshot */
     .portal-frame iframe {
       position: absolute; top: 0; left: 0; width: 250%; height: 250%;
@@ -35,7 +35,7 @@
     .warp { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
     .vortex {
       position: absolute; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%;
-      background: radial-gradient(circle, #fff 0 6%, #bfe4ff 12%, #4a90e2 28%, #23306e 50%, rgba(10,14,39,0) 70%);
+      background: radial-gradient(circle, #fff 0 6%, #bfe4ff 12%, #57cfd3 28%, #23306e 50%, rgba(10,14,39,0) 70%);
       animation: vortex-open 1.1s cubic-bezier(.6,0,.4,1) forwards;
     }
     /* Spinning light bands inside the vortex, turning opposite ways */
